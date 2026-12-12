@@ -1,0 +1,59 @@
+name: 'PR Sentinel Agentic Reviewer'
+description: 'Instruction-driven multi-agent Pull Request reviewer built in TypeScript.'
+author: 'PR Sentinel'
+inputs:
+  pr_number:
+    description: 'Pull Request number to review'
+    required: true
+  github_token:
+    description: 'GitHub token with pull-requests:write permission'
+    required: true
+  provider:
+    description: 'LLM provider (openai | gemini | anthropic | mock)'
+    required: false
+    default: 'openai'
+  model:
+    description: 'LLM model name'
+    required: false
+    default: 'gpt-4o-mini'
+  instructions_path:
+    description: 'Path to PR review instructions markdown'
+    required: false
+    default: '.github/pr-review-instructions.md'
+  post_review:
+    description: 'Whether to post review comments back to the PR'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Install & Build PR Sentinel
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci
+        npm run build
+
+    - name: Execute Multi-Agent Review
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        PR_AGENT_PROVIDER: ${{ inputs.provider }}
+        PR_AGENT_MODEL: ${{ inputs.model }}
+      run: |
+        POST_FLAG=""
+        if [ "${{ inputs.post_review }}" = "true" ]; then
+          POST_FLAG="--post"
+        fi
+        node "${{ github.action_path }}/dist/cli.js" review \
+          --pr "${{ inputs.pr_number }}" \
+          --repo "${{ github.repository }}" \
+          --instructions "${{ inputs.instructions_path }}" \
+          $POST_FLAG

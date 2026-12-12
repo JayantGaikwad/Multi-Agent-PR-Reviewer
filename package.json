@@ -1,0 +1,44 @@
+{
+  "name": "pr-sentinel",
+  "version": "1.0.0",
+  "description": "Instruction-driven multi-agent PR review system in TypeScript with CLI, GitHub Action, and MCP server support.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pr-sentinel": "./dist/cli.js",
+    "pr-sentinel-mcp": "./dist/mcp/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp/server.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx src/cli.ts review --demo --format markdown --no-fail"
+  },
+  "keywords": [
+    "ai-agent",
+    "agentic-workflow",
+    "code-review",
+    "pull-request",
+    "github-actions",
+    "mcp",
+    "typescript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

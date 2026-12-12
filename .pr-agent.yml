@@ -1,0 +1,24 @@
+version: 1
+provider: openai
+model: gpt-4o-mini
+maxIterationsPerAgent: 6
+maxFilesPerReview: 25
+failOnSeverity: high
+autoApproveWhenClean: false
+instructionsPath: .github/pr-review-instructions.md
+enabledAgents:
+  - security
+  - architecture
+  - testing
+ignorePatterns:
+  - "**/package-lock.json"
+  - "**/pnpm-lock.yaml"
+  - "**/yarn.lock"
+  - "**/*.min.js"
+  - "**/*.map"
+  - "dist/**"
+  - "coverage/**"
+github:
+  postInlineComments: true
+  maxInlineComments: 20
+  collapseLowSeverity: true

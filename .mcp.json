@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pr-sentinel": {
+      "command": "npx",
+      "args": ["tsx", "src/mcp/server.ts"],
+      "env": {
+        "PR_AGENT_PROVIDER": "mock"
+      }
+    }
+  }
+}
